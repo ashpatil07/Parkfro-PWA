@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <!-- Mobile Viewport -->
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <!-- Page Title -->
+
+    <title>Parking Details | Parkfro</title>
+
+    <!-- PWA Theme -->
+
+    <meta name="theme-color"
+          content="#ffffff">
+
+    <!-- Web App Manifest -->
+
+    <link rel="manifest"
+          href="./manifest.json">
+
+    <!-- Mobile Web App Configuration -->
+
+    <meta name="mobile-web-app-capable"
+          content="yes">
+
+    <!-- Apple PWA Configuration -->
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="default">
+
+    <meta name="apple-mobile-web-app-title"
+          content="Parkfro">
+
+    <!-- Apple Touch Icon -->
+
+    <link rel="apple-touch-icon"
+          sizes="180x180"
+          href="assets/icons/apple-touch-icon.png">
+
+    <!-- Browser Favicon -->
+
+    <link rel="icon"
+          type="image/png"
+          sizes="32x32"
+          href="assets/icons/favicon-32.png">
+
+    <!-- Leaflet Map CSS -->
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Application Stylesheet -->
+
+    <link rel="stylesheet"
+          href="assets/css/style.css">
+
+</head>
+
+<body>
+
+<div class="app-wrapper details-wrapper">
+
+    <!-- Common Header -->
+
+    <header class="app-header">
+
+        <img src="assets/images/logo.jpg"
+             alt="Parkfro"
+             class="brand-logo">
+
+        <button type="button"
+                class="install-button"
+                id="installBtn">
+
+            <i data-lucide="download"></i>
+
+            Add to Home Screen
+
+        </button>
+
+    </header>
+
+
+    <!-- Main Content -->
+
+    <main class="details-content">
+
+        <!-- Page Navigation -->
+
+        <div class="details-page-header">
+
+            <button type="button"
+                    id="backBtn"
+                    class="details-back-button"
+                    aria-label="Go back">
+
+                <i data-lucide="arrow-left"></i>
+
+            </button>
+
+            <h1>Parking details</h1>
+
+        </div>
+
+
+        <!-- Invalid Parking State -->
+
+        <section id="invalidParking"
+                 class="empty-state"
+                 hidden>
+
+            <i data-lucide="map-pin-off"></i>
+
+            <h2>Parking location not found</h2>
+
+            <p>
+                This parking location may be unavailable.
+                Please select another location.
+            </p>
+
+            <a href="find-parking.html"
+               class="pf-button pf-button-primary">
+
+                Find parking
+
+            </a>
+
+        </section>
+
+
+        <!-- Parking Information -->
+
+        <div id="parkingDetails" hidden>
+
+            <section class="parking-overview">
+
+                <div class="parking-type-label">
+
+                    <i data-lucide="square-parking"></i>
+
+                    <span id="parkingTypeLabel"></span>
+
+                </div>
+
+                <h2 id="parkingName"
+                    class="details-parking-name">
+                </h2>
+
+                <div class="parking-address">
+
+                    <i data-lucide="map-pin"></i>
+
+                    <span id="parkingAddress"></span>
+
+                </div>
+
+                <div class="details-distance-row">
+
+                    <div>
+
+                        <strong id="parkingDistance"
+                                class="details-distance">
+                        </strong>
+
+                        <span id="distanceDescription"
+                              class="details-distance-caption">
+                        </span>
+
+                    </div>
+
+                    <span id="parkingStatus"
+                          class="parking-status status-unknown">
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- Prototype Notice -->
+
+            <div id="demoNotice"
+                 class="prototype-notice"
+                 hidden>
+
+                <i data-lucide="info"></i>
+
+                <span>
+                    Sample parking location — not verified
+                    for actual navigation.
+                </span>
+
+            </div>
+
+
+            <!-- Closed Parking Warning -->
+
+            <div id="closedNotice"
+                 class="closed-notice"
+                 role="status"
+                 hidden>
+
+                <i data-lucide="clock"></i>
+
+                <div>
+
+                    <strong>Currently closed</strong>
+
+                    <p>
+                        Check the operating hours before
+                        travelling to this location.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Map Preview -->
+
+            <section class="details-map-section">
+
+                <div id="detailsMap"
+                     aria-label="Parking location map">
+                </div>
+
+                <button type="button"
+                        id="centerMapBtn"
+                        class="recenter-button"
+                        aria-label="Center map on parking">
+
+                    <i data-lucide="locate-fixed"></i>
+
+                </button>
+
+                <div id="detailsMapStatus"
+                     class="map-status"
+                     role="status"
+                     hidden>
+                </div>
+
+            </section>
+
+
+            <!-- Parking Information Cards -->
+
+            <section class="details-section">
+
+                <h2>Parking information</h2>
+
+                <div class="information-grid">
+
+                    <div class="information-card">
+
+                        <i data-lucide="square-parking"></i>
+
+                        <span>Parking type</span>
+
+                        <strong id="parkingType"></strong>
+
+                    </div>
+
+                    <div class="information-card">
+
+                        <i data-lucide="clock"></i>
+
+                        <span>Operating hours</span>
+
+                        <strong id="parkingHours"></strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Vehicle Support -->
+
+            <section class="details-section">
+
+                <h2>Supported vehicles</h2>
+
+                <div id="vehicleList"
+                     class="facility-grid">
+                </div>
+
+                <p id="vehicleEmpty"
+                   class="details-muted"
+                   hidden>
+
+                    Vehicle information is not available.
+
+                </p>
+
+            </section>
+
+
+            <!-- Facilities -->
+
+            <section class="details-section">
+
+                <h2>Facilities</h2>
+
+                <div id="facilityList"
+                     class="facility-grid">
+                </div>
+
+                <p id="facilityEmpty"
+                   class="details-muted"
+                   hidden>
+
+                    Facility information has not been
+                    confirmed for this location.
+
+                </p>
+
+            </section>
+
+
+            <!-- Availability Disclaimer -->
+
+            <div class="details-disclaimer">
+
+                <i data-lucide="info"></i>
+
+                <p>
+                    Parking availability is not tracked
+                    in real time. Please confirm access
+                    and availability at the location.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Sticky Bottom CTA -->
+
+    <footer id="detailsFooter"
+            class="details-footer"
+            hidden>
+
+        <button type="button"
+                class="pf-button pf-button-primary"
+                id="getDirectionsBtn">
+
+            <i data-lucide="navigation"></i>
+
+            Get directions
+
+        </button>
+
+    </footer>
+
+</div>
+
+
+<!-- Installation Dialog -->
+
+<dialog id="installDialog"
+        class="install-dialog">
+
+    <h2>Add to Home Screen</h2>
+
+    <p id="installInstructions"></p>
+
+    <button type="button"
+            class="pf-button pf-button-primary"
+            id="closeInstallDialog">
+
+        Got it
+
+    </button>
+
+</dialog>
+
+
+<!-- Directions Dialog -->
+
+<dialog id="directionsDialog"
+        class="install-dialog directions-dialog">
+
+    <h2>Open in Maps</h2>
+
+    <p id="directionsDescription"></p>
+
+    <div class="directions-options">
+
+        <a id="googleMapsLink"
+           class="map-option"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <i data-lucide="map-pin"></i>
+
+            <span>Google Maps</span>
+
+            <i data-lucide="external-link"></i>
+
+        </a>
+
+        <a id="appleMapsLink"
+           class="map-option"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <i data-lucide="map"></i>
+
+            <span>Apple Maps</span>
+
+            <i data-lucide="external-link"></i>
+
+        </a>
+
+    </div>
+
+    <button type="button"
+            id="closeDirectionsBtn"
+            class="pf-button pf-button-outline">
+
+        Cancel
+
+    </button>
+
+</dialog>
+
+
+<!-- External Libraries -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+
+<!-- Application Scripts -->
+
+<script src="assets/js/app.js"></script>
+
+<script src="assets/js/pwa.js"></script>
+
+<script src="assets/js/parking-data.js"></script>
+
+<script src="assets/js/parking-details.js"></script>
+
+<script src="assets/js/navigation.js"></script>
+
+</body>
+
+</html>

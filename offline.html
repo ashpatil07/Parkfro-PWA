@@ -1,0 +1,923 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+          initial-scale=1,
+          viewport-fit=cover">
+
+    <meta name="theme-color"
+          content="#FFFFFF">
+
+    <meta name="robots"
+          content="noindex, nofollow">
+
+    <title>You're offline | Parkfro</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="assets/icons/favicon-32.png">
+
+    <style>
+
+        /* ==========================================
+           PARKFRO PWA - OFFLINE SCREEN
+           Version: 1.0.0
+        ========================================== */
+
+        :root {
+
+            --pf-primary: #000000;
+            --pf-background: #FFFFFF;
+            --pf-surface: #F5F5F5;
+            --pf-text: #111111;
+            --pf-muted: #737373;
+            --pf-border: #E5E5E5;
+            --pf-success: #15803D;
+
+        }
+
+        * {
+
+            box-sizing: border-box;
+
+        }
+
+        html {
+
+            -webkit-text-size-adjust: 100%;
+
+        }
+
+        body {
+
+            margin: 0;
+
+            background: var(--pf-surface);
+
+            color: var(--pf-text);
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            -webkit-font-smoothing: antialiased;
+
+        }
+
+        button {
+
+            font: inherit;
+
+            -webkit-tap-highlight-color: transparent;
+
+        }
+
+        button:focus-visible {
+
+            outline: 3px solid #2563EB;
+
+            outline-offset: 4px;
+
+        }
+
+
+        /* ==========================================
+           APPLICATION WRAPPER
+        ========================================== */
+
+        .app-wrapper {
+
+            width: 100%;
+
+            max-width: 480px;
+
+            min-height: 100vh;
+
+            min-height: 100dvh;
+
+            margin: 0 auto;
+
+            background: var(--pf-background);
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        /* ==========================================
+           HEADER
+        ========================================== */
+
+        .app-header {
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 24px;
+
+            padding-top: max(
+                24px,
+                env(safe-area-inset-top)
+            );
+
+        }
+
+        .brand-logo {
+
+            display: block;
+
+            width: 136px;
+
+            max-width: 45%;
+
+            height: auto;
+
+            object-fit: contain;
+
+        }
+
+        .brand-fallback {
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            letter-spacing: -1.5px;
+
+        }
+
+        [hidden] {
+
+            display: none !important;
+
+        }
+
+
+        /* ==========================================
+           OFFLINE CONTENT
+        ========================================== */
+
+        .offline-content {
+
+            flex: 1;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 40px 24px;
+
+            text-align: center;
+
+        }
+
+        .offline-icon {
+
+            width: 88px;
+
+            height: 88px;
+
+            border-radius: 50%;
+
+            background: var(--pf-surface);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 28px;
+
+        }
+
+        .offline-icon svg {
+
+            width: 38px;
+
+            height: 38px;
+
+        }
+
+        .page-title {
+
+            margin: 0 0 14px;
+
+            font-size: 30px;
+
+            font-weight: 700;
+
+            line-height: 1.2;
+
+            letter-spacing: -1px;
+
+        }
+
+        .page-description {
+
+            max-width: 340px;
+
+            margin: 0;
+
+            font-size: 16px;
+
+            line-height: 1.65;
+
+            color: var(--pf-muted);
+
+        }
+
+
+        /* ==========================================
+           CONNECTION STATUS
+        ========================================== */
+
+        .connection-status {
+
+            width: 100%;
+
+            min-height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            margin-top: 32px;
+
+            padding: 12px 16px;
+
+            border: 1px solid var(--pf-border);
+
+            border-radius: 12px;
+
+            background: var(--pf-surface);
+
+            color: var(--pf-muted);
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+        }
+
+        .status-dot {
+
+            width: 8px;
+
+            height: 8px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background: var(--pf-muted);
+
+        }
+
+        .connection-status.is-online {
+
+            background: #F0FDF4;
+
+            border-color: #BBF7D0;
+
+            color: var(--pf-success);
+
+        }
+
+        .connection-status.is-online
+        .status-dot {
+
+            background: var(--pf-success);
+
+        }
+
+
+        /* ==========================================
+           RETRY BUTTON
+        ========================================== */
+
+        .retry-button {
+
+            width: 100%;
+
+            min-height: 56px;
+
+            margin-top: 16px;
+
+            padding: 14px 20px;
+
+            border: 0;
+
+            border-radius: 30px;
+
+            background: var(--pf-primary);
+
+            color: #FFFFFF;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: background 0.2s ease;
+
+        }
+
+        .retry-button:hover {
+
+            background: #222222;
+
+        }
+
+        .retry-button:disabled {
+
+            background: #D4D4D4;
+
+            color: #737373;
+
+            cursor: wait;
+
+        }
+
+        .retry-button svg {
+
+            width: 20px;
+
+            height: 20px;
+
+            flex-shrink: 0;
+
+        }
+
+        .retry-button.is-loading svg {
+
+            animation: spin 1s linear infinite;
+
+        }
+
+        @keyframes spin {
+
+            from {
+
+                transform: rotate(0deg);
+
+            }
+
+            to {
+
+                transform: rotate(360deg);
+
+            }
+
+        }
+
+        .help-text {
+
+            margin: 16px 0 0;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            color: var(--pf-muted);
+
+        }
+
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+
+        .app-footer {
+
+            padding: 24px;
+
+            padding-bottom: max(
+                32px,
+                env(safe-area-inset-bottom)
+            );
+
+            text-align: center;
+
+        }
+
+        .app-footer p {
+
+            margin: 0;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+            color: var(--pf-muted);
+
+        }
+
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
+        @media (min-width: 481px) {
+
+            .app-wrapper {
+
+                box-shadow:
+                    0 0 40px rgba(0, 0, 0, 0.05);
+
+            }
+
+        }
+
+        @media (max-width: 360px) {
+
+            .app-header {
+
+                padding-left: 20px;
+
+                padding-right: 20px;
+
+            }
+
+            .offline-content {
+
+                padding: 32px 20px;
+
+            }
+
+            .page-title {
+
+                font-size: 27px;
+
+            }
+
+            .page-description {
+
+                font-size: 14px;
+
+            }
+
+            .offline-icon {
+
+                width: 76px;
+
+                height: 76px;
+
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+
+                animation: none !important;
+
+                transition: none !important;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+
+        <!-- Application Header -->
+
+        <header class="app-header">
+
+            <img
+                src="assets/images/logo.jpg"
+                alt="Parkfro"
+                class="brand-logo"
+                id="brandLogo">
+
+            <span
+                class="brand-fallback"
+                id="brandFallback"
+                hidden>
+
+                PARKfro
+
+            </span>
+
+        </header>
+
+
+        <!-- Offline Content -->
+
+        <main class="offline-content">
+
+            <div class="offline-icon"
+                 aria-hidden="true">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="M2 2l20 20"/>
+
+                    <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+
+                    <path d="M2 8.8a15 15 0 0 1 3.5-2.1"/>
+
+                    <path d="M9 5.2A15 15 0 0 1 22 8.8"/>
+
+                    <path d="M5 12.5a10 10 0 0 1 5-2.5"/>
+
+                    <path d="M16 10.8a10 10 0 0 1 3 1.7"/>
+
+                    <path d="M12 20h.01"/>
+
+                </svg>
+
+            </div>
+
+
+            <h1 class="page-title"
+                id="pageTitle">
+
+                You're offline
+
+            </h1>
+
+
+            <p class="page-description"
+               id="pageDescription">
+
+                An internet connection is required
+                to find nearby parking and get
+                directions.
+
+            </p>
+
+
+            <!-- Connection Status -->
+
+            <div class="connection-status"
+                 id="connectionStatus"
+                 role="status"
+                 aria-live="polite">
+
+                <span class="status-dot"
+                      aria-hidden="true"></span>
+
+                <span id="statusText">
+
+                    Checking connection...
+
+                </span>
+
+            </div>
+
+
+            <!-- Retry Button -->
+
+            <button
+                type="button"
+                class="retry-button"
+                id="retryBtn">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <path d="M20 7v5h-5"/>
+
+                    <path d="M4 17v-5h5"/>
+
+                    <path d="M6.1 7a7 7 0 0 1 11.6-1L20 12"/>
+
+                    <path d="M4 12l2.3 6A7 7 0 0 0 18 17"/>
+
+                </svg>
+
+                <span id="retryText">
+
+                    Try again
+
+                </span>
+
+            </button>
+
+
+            <p class="help-text"
+               id="helpText">
+
+                Check your Wi-Fi or mobile data
+                and try again.
+
+            </p>
+
+        </main>
+
+
+        <!-- Application Footer -->
+
+        <footer class="app-footer">
+
+            <p>Find parking. Drive smarter.</p>
+
+        </footer>
+
+    </div>
+
+
+    <script>
+
+        "use strict";
+
+        (function () {
+
+            const brandLogo =
+                document.getElementById("brandLogo");
+
+            const brandFallback =
+                document.getElementById("brandFallback");
+
+            const pageTitle =
+                document.getElementById("pageTitle");
+
+            const pageDescription =
+                document.getElementById("pageDescription");
+
+            const connectionStatus =
+                document.getElementById("connectionStatus");
+
+            const statusText =
+                document.getElementById("statusText");
+
+            const retryBtn =
+                document.getElementById("retryBtn");
+
+            const retryText =
+                document.getElementById("retryText");
+
+            const helpText =
+                document.getElementById("helpText");
+
+
+            /* ======================================
+               LOGO FALLBACK
+            ====================================== */
+
+            function showFallbackLogo() {
+
+                brandLogo.hidden = true;
+
+                brandFallback.hidden = false;
+
+            }
+
+            brandLogo.addEventListener(
+
+                "error",
+
+                showFallbackLogo
+
+            );
+
+            if (
+
+                brandLogo.complete &&
+
+                brandLogo.naturalWidth === 0
+
+            ) {
+
+                showFallbackLogo();
+
+            }
+
+
+            /* ======================================
+               CONNECTION STATUS
+            ====================================== */
+
+            function updateConnectionStatus() {
+
+                const isOnline =
+                    navigator.onLine;
+
+                connectionStatus.classList.toggle(
+
+                    "is-online",
+
+                    isOnline
+
+                );
+
+                if (isOnline) {
+
+                    pageTitle.textContent =
+                        "Unable to connect";
+
+                    pageDescription.textContent =
+                        "Your device appears to be online. " +
+                        "Try connecting to Parkfro again.";
+
+                    statusText.textContent =
+                        "Network connection available";
+
+                    helpText.textContent =
+                        "Tap Try again to reconnect to Parkfro.";
+
+                } else {
+
+                    pageTitle.textContent =
+                        "You're offline";
+
+                    pageDescription.textContent =
+                        "An internet connection is required " +
+                        "to find nearby parking and get directions.";
+
+                    statusText.textContent =
+                        "No internet connection";
+
+                    helpText.textContent =
+                        "Check your Wi-Fi or mobile data " +
+                        "and try again.";
+
+                }
+
+            }
+
+
+            /* ======================================
+               RETRY CONNECTION
+            ====================================== */
+
+            retryBtn.addEventListener(
+
+                "click",
+
+                function () {
+
+                    if (!navigator.onLine) {
+
+                        updateConnectionStatus();
+
+                        helpText.textContent =
+                            "Still offline. Please enable " +
+                            "Wi-Fi or mobile data.";
+
+                        return;
+
+                    }
+
+                    retryBtn.disabled = true;
+
+                    retryBtn.classList.add(
+                        "is-loading"
+                    );
+
+                    retryText.textContent =
+                        "Reconnecting...";
+
+                    window.setTimeout(
+
+                        function () {
+
+                            const currentUrl =
+                                new URL(window.location.href);
+
+                            /*
+                             * Direct offline page access:
+                             * Return to the welcome screen.
+                             */
+
+                            if (
+
+                                currentUrl.pathname.endsWith(
+                                    "/offline.html"
+                                )
+
+                            ) {
+
+                                window.location.replace(
+                                    "./index.html"
+                                );
+
+                            } else {
+
+                                /*
+                                 * Service worker fallback:
+                                 * Retry the original URL,
+                                 * preserving its query parameters.
+                                 */
+
+                                window.location.reload();
+
+                            }
+
+                        },
+
+                        400
+
+                    );
+
+                }
+
+            );
+
+
+            /* ======================================
+               NETWORK EVENT LISTENERS
+            ====================================== */
+
+            window.addEventListener(
+
+                "online",
+
+                updateConnectionStatus
+
+            );
+
+            window.addEventListener(
+
+                "offline",
+
+                updateConnectionStatus
+
+            );
+
+            window.addEventListener(
+
+                "pageshow",
+
+                function () {
+
+                    retryBtn.disabled = false;
+
+                    retryBtn.classList.remove(
+                        "is-loading"
+                    );
+
+                    retryText.textContent =
+                        "Try again";
+
+                    updateConnectionStatus();
+
+                }
+
+            );
+
+
+            /* ======================================
+               INITIALIZATION
+            ====================================== */
+
+            updateConnectionStatus();
+
+        })();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <!-- Mobile Viewport -->
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <!-- Page Title -->
+
+    <title>Home | Parkfro</title>
+
+    <!-- PWA Theme -->
+
+    <meta name="theme-color"
+          content="#ffffff">
+
+    <!-- Web App Manifest -->
+
+    <link rel="manifest"
+          href="./manifest.json">
+
+    <!-- Mobile Web App Configuration -->
+
+    <meta name="mobile-web-app-capable"
+          content="yes">
+
+    <!-- Apple PWA Configuration -->
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="default">
+
+    <meta name="apple-mobile-web-app-title"
+          content="Parkfro">
+
+    <!-- Apple Touch Icon -->
+
+    <link rel="apple-touch-icon"
+          sizes="180x180"
+          href="assets/icons/apple-touch-icon.png">
+
+    <!-- Browser Favicon -->
+
+    <link rel="icon"
+          type="image/png"
+          sizes="32x32"
+          href="assets/icons/favicon-32.png">
+
+    <!-- Leaflet Map CSS -->
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Application Stylesheet -->
+
+    <link rel="stylesheet"
+          href="assets/css/style.css">
+
+</head>
+
+<body>
+
+<div class="app-wrapper home-wrapper">
+
+    <!-- Header -->
+
+    <header class="app-header">
+
+        <img src="assets/images/logo.jpg"
+             alt="Parkfro"
+             class="brand-logo">
+
+        <button type="button"
+                class="install-button"
+                id="installBtn">
+
+            <i data-lucide="download"></i>
+
+            Add to Home Screen
+
+        </button>
+
+    </header>
+
+
+    <!-- Main Content -->
+
+    <main class="home-content">
+
+        <!-- Search -->
+
+        <section class="home-search">
+
+            <a href="find-parking.html"
+               class="search-trigger">
+
+                <i data-lucide="search"></i>
+
+                <span>Search parking</span>
+
+            </a>
+
+        </section>
+
+
+        <!-- Map -->
+
+        <section class="map-section"
+                 aria-label="Parking locations map">
+
+            <div id="parkingMap"></div>
+
+            <div class="map-count">
+
+                <span class="parking-count-icon">P</span>
+
+                <span id="mapParkingCount">
+                    Finding parking...
+                </span>
+
+            </div>
+
+            <button type="button"
+                    id="recenterBtn"
+                    class="recenter-button"
+                    aria-label="Find my current location">
+
+                <i data-lucide="locate-fixed"></i>
+
+            </button>
+
+            <div id="mapStatus"
+                 class="map-status"
+                 role="status"
+                 hidden>
+            </div>
+
+        </section>
+
+
+        <!-- Nearby Parking -->
+
+        <section class="nearby-section">
+
+            <div class="section-header">
+
+                <h1>Nearby parking</h1>
+
+                <a href="find-parking.html"
+                   class="view-all-link">
+
+                    View all
+
+                </a>
+
+            </div>
+
+            <div class="parking-list-meta">
+
+                <span id="parkingResultCount"></span>
+
+                <span class="sort-label"
+                      id="sortLabel">
+
+                    <i data-lucide="arrow-down-wide-narrow"></i>
+
+                    Nearest first
+
+                </span>
+
+            </div>
+
+
+            <!-- Demo Notice -->
+
+            <div class="prototype-notice">
+
+                <i data-lucide="info"></i>
+
+                <span>
+                    Prototype — sample parking data
+                </span>
+
+            </div>
+
+
+            <!-- Parking Cards -->
+
+            <div id="parkingList"
+                 class="parking-list">
+            </div>
+
+
+            <!-- Empty State -->
+
+            <div id="emptyState"
+                 class="empty-state"
+                 hidden>
+
+                <i data-lucide="map-pin-off"></i>
+
+                <h2>No nearby parking found</h2>
+
+                <p>
+                    Try searching for another area
+                    or landmark.
+                </p>
+
+                <a href="find-parking.html"
+                   class="pf-button pf-button-primary">
+
+                    Find parking
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Bottom Navigation -->
+
+    <nav class="bottom-navigation"
+         aria-label="Main navigation">
+
+        <a href="home.html"
+           class="nav-item active"
+           aria-current="page">
+
+            <i data-lucide="house"></i>
+
+            <span>Home</span>
+
+        </a>
+
+        <a href="find-parking.html"
+           class="nav-item">
+
+            <i data-lucide="search"></i>
+
+            <span>Find</span>
+
+        </a>
+
+        <a href="profile.html"
+           class="nav-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Profile</span>
+
+        </a>
+
+    </nav>
+
+</div>
+
+
+<!-- Installation Dialog -->
+
+<dialog id="installDialog"
+        class="install-dialog">
+
+    <h2>Add to Home Screen</h2>
+
+    <p id="installInstructions"></p>
+
+    <button type="button"
+            class="pf-button pf-button-primary"
+            id="closeInstallDialog">
+
+        Got it
+
+    </button>
+
+</dialog>
+
+
+<!-- Navigation Dialog -->
+
+<dialog id="directionsDialog"
+        class="install-dialog directions-dialog">
+
+    <h2>Open in Maps</h2>
+
+    <p id="directionsDescription"></p>
+
+    <div class="directions-options">
+
+        <a id="googleMapsLink"
+           class="map-option"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <i data-lucide="map-pin"></i>
+
+            <span>Google Maps</span>
+
+            <i data-lucide="external-link"></i>
+
+        </a>
+
+        <a id="appleMapsLink"
+           class="map-option"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <i data-lucide="map"></i>
+
+            <span>Apple Maps</span>
+
+            <i data-lucide="external-link"></i>
+
+        </a>
+
+    </div>
+
+    <button type="button"
+            id="closeDirectionsBtn"
+            class="pf-button pf-button-outline">
+
+        Cancel
+
+    </button>
+
+</dialog>
+
+
+<!-- External Libraries -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+
+<!-- Application Scripts -->
+
+<script src="assets/js/app.js"></script>
+
+<script src="assets/js/pwa.js"></script>
+
+<script src="assets/js/parking-data.js"></script>
+
+<script src="assets/js/home.js"></script>
+
+<script src="assets/js/navigation.js"></script>
+
+</body>
+
+</html>

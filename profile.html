@@ -1,0 +1,919 @@
+
+<!DOCTYPE html>
+<html lang="en-IN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>My Profile | Parkfro</title>
+
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="./manifest.json">
+
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <meta name="apple-mobile-web-app-capable"
+        content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+        content="default">
+
+    <meta name="apple-mobile-web-app-title"
+        content="Parkfro">
+
+    <!-- Application Icons -->
+    <link rel="apple-touch-icon"
+        sizes="180x180"
+        href="assets/icons/apple-touch-icon.png">
+
+    <link rel="icon"
+        type="image/png"
+        sizes="32x32"
+        href="assets/icons/favicon-32.png">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet"
+        href="assets/css/style.css">
+
+</head>
+
+<body>
+
+    <div class="app-wrapper profile-wrapper">
+
+        <!-- =====================================
+             APPLICATION HEADER
+        ====================================== -->
+
+        <header class="app-header">
+
+            <img
+                src="assets/images/logo.jpg"
+                alt="Parkfro"
+                class="brand-logo">
+
+            <button
+                type="button"
+                class="install-button"
+                id="installBtn">
+
+                <i data-lucide="download"
+                    aria-hidden="true"></i>
+
+                <span>Add to Home Screen</span>
+
+            </button>
+
+        </header>
+
+
+        <!-- =====================================
+             MAIN PROFILE CONTENT
+        ====================================== -->
+
+        <main class="profile-content">
+
+            <!-- Page Heading -->
+
+            <section class="profile-heading">
+
+                <h1 class="page-title">
+                    My profile
+                </h1>
+
+                <p class="page-description">
+                    Manage your account and preferences.
+                </p>
+
+            </section>
+
+
+            <!-- =================================
+                 USER PROFILE CARD
+            ================================== -->
+
+            <section
+                class="profile-user-card"
+                aria-label="Account information">
+
+                <div class="profile-avatar">
+
+                    <i data-lucide="user-round"
+                        aria-hidden="true"></i>
+
+                </div>
+
+                <div class="profile-user-info">
+
+                    <h2
+                        class="profile-user-name"
+                        id="profileName">
+
+                        Parkfro User
+
+                    </h2>
+
+                    <p
+                        class="profile-mobile"
+                        id="profileMobile">
+
+                        Mobile number unavailable
+
+                    </p>
+
+                    <div
+                        class="profile-verification"
+                        id="profileVerification"
+                        hidden>
+
+                        <i data-lucide="badge-check"
+                            aria-hidden="true"></i>
+
+                        <span id="verificationText">
+                            Demo verification
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="profile-edit-button"
+                    id="editProfileBtn"
+                    aria-label="Edit personal information"
+                    disabled>
+
+                    <i data-lucide="pencil"
+                        aria-hidden="true"></i>
+
+                </button>
+
+            </section>
+
+
+            <!-- =================================
+                 ACCOUNT SECTION
+            ================================== -->
+
+            <section
+                class="profile-section"
+                aria-labelledby="accountHeading">
+
+                <h2
+                    class="profile-section-title"
+                    id="accountHeading">
+
+                    Account
+
+                </h2>
+
+                <div class="profile-menu">
+
+                    <!-- Personal Information -->
+
+                    <button
+                        type="button"
+                        class="profile-menu-item"
+                        id="personalInfoBtn"
+                        disabled>
+
+                        <span class="profile-menu-icon">
+
+                            <i data-lucide="user-round"
+                                aria-hidden="true"></i>
+
+                        </span>
+
+                        <span class="profile-menu-content">
+
+                            <span class="profile-menu-label">
+                                Personal information
+                            </span>
+
+                            <span class="profile-menu-description">
+                                Manage your personal details
+                            </span>
+
+                        </span>
+
+                        <i
+                            data-lucide="chevron-right"
+                            class="profile-menu-arrow"
+                            aria-hidden="true">
+                        </i>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 PREFERENCES SECTION
+            ================================== -->
+
+            <section
+                class="profile-section"
+                aria-labelledby="preferencesHeading">
+
+                <h2
+                    class="profile-section-title"
+                    id="preferencesHeading">
+
+                    Preferences
+
+                </h2>
+
+                <div class="profile-menu">
+
+                    <!-- Location Settings -->
+
+                    <a
+                        href="./location.html"
+                        class="profile-menu-item"
+                        id="locationSettingsBtn">
+
+                        <span class="profile-menu-icon">
+
+                            <i data-lucide="map-pin"
+                                aria-hidden="true"></i>
+
+                        </span>
+
+                        <span class="profile-menu-content">
+
+                            <span class="profile-menu-label">
+                                Location settings
+                            </span>
+
+                            <span class="profile-menu-description">
+                                Manage your location preferences
+                            </span>
+
+                        </span>
+
+                        <i
+                            data-lucide="chevron-right"
+                            class="profile-menu-arrow"
+                            aria-hidden="true">
+                        </i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 INFORMATION SECTION
+            ================================== -->
+
+            <section
+                class="profile-section"
+                aria-labelledby="informationHeading">
+
+                <h2
+                    class="profile-section-title"
+                    id="informationHeading">
+
+                    Information
+
+                </h2>
+
+                <div class="profile-menu">
+
+                    <!-- Share Parkfro -->
+
+                    <button
+                        type="button"
+                        class="profile-menu-item"
+                        id="shareParkfroBtn"
+                        disabled>
+
+                        <span class="profile-menu-icon">
+
+                            <i data-lucide="share-2"
+                                aria-hidden="true"></i>
+
+                        </span>
+
+                        <span class="profile-menu-content">
+
+                            <span class="profile-menu-label">
+                                Share Parkfro
+                            </span>
+
+                            <span class="profile-menu-description">
+                                Share with friends and family
+                            </span>
+
+                        </span>
+
+                        <i
+                            data-lucide="chevron-right"
+                            class="profile-menu-arrow"
+                            aria-hidden="true">
+                        </i>
+
+                    </button>
+
+
+                    <!-- Privacy Policy -->
+
+                    <button
+                        type="button"
+                        class="profile-menu-item"
+                        id="privacyPolicyBtn"
+                        disabled>
+
+                        <span class="profile-menu-icon">
+
+                            <i data-lucide="shield-check"
+                                aria-hidden="true"></i>
+
+                        </span>
+
+                        <span class="profile-menu-content">
+
+                            <span class="profile-menu-label">
+                                Privacy policy
+                            </span>
+
+                        </span>
+
+                        <i
+                            data-lucide="chevron-right"
+                            class="profile-menu-arrow"
+                            aria-hidden="true">
+                        </i>
+
+                    </button>
+
+
+                    <!-- Terms of Service -->
+
+                    <button
+                        type="button"
+                        class="profile-menu-item"
+                        id="termsOfServiceBtn"
+                        disabled>
+
+                        <span class="profile-menu-icon">
+
+                            <i data-lucide="file-text"
+                                aria-hidden="true"></i>
+
+                        </span>
+
+                        <span class="profile-menu-content">
+
+                            <span class="profile-menu-label">
+                                Terms of service
+                            </span>
+
+                        </span>
+
+                        <i
+                            data-lucide="chevron-right"
+                            class="profile-menu-arrow"
+                            aria-hidden="true">
+                        </i>
+
+                    </button>
+
+
+                    <!-- About Parkfro -->
+
+                    <button
+                        type="button"
+                        class="profile-menu-item"
+                        id="aboutParkfroBtn"
+                        disabled>
+
+                        <span class="profile-menu-icon">
+
+                            <i data-lucide="info"
+                                aria-hidden="true"></i>
+
+                        </span>
+
+                        <span class="profile-menu-content">
+
+                            <span class="profile-menu-label">
+                                About Parkfro
+                            </span>
+
+                        </span>
+
+                        <i
+                            data-lucide="chevron-right"
+                            class="profile-menu-arrow"
+                            aria-hidden="true">
+                        </i>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 LOGOUT SECTION
+            ================================== -->
+
+            <section
+                class="profile-section profile-logout-section"
+                aria-label="Logout">
+
+                <button
+                    type="button"
+                    class="profile-logout-button"
+                    id="logoutBtn"
+                    disabled>
+
+                    <i data-lucide="log-out"
+                        aria-hidden="true"></i>
+
+                    <span>Logout</span>
+
+                </button>
+
+            </section>
+
+
+            <!-- =================================
+                 APPLICATION INFORMATION
+            ================================== -->
+
+            <footer class="profile-footer">
+
+                <p class="profile-app-version">
+
+                    Parkfro &middot;
+
+                    <span id="appVersion">
+                        Version 1.0.1
+                    </span>
+
+                </p>
+
+                <p class="profile-app-tagline">
+                    Find parking. Drive smarter.
+                </p>
+
+            </footer>
+
+
+            <!-- Profile Status Messages -->
+
+            <div
+                class="profile-status"
+                id="profileStatus"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+        </main>
+
+
+        <!-- =====================================
+             BOTTOM NAVIGATION
+        ====================================== -->
+
+        <nav
+            class="bottom-nav"
+            aria-label="Main navigation">
+
+            <a
+                href="./home.html"
+                class="nav-item">
+
+                <i data-lucide="house"
+                    aria-hidden="true"></i>
+
+                <span>Home</span>
+
+            </a>
+
+            <a
+                href="./find-parking.html"
+                class="nav-item">
+
+                <i data-lucide="search"
+                    aria-hidden="true"></i>
+
+                <span>Find</span>
+
+            </a>
+
+            <a
+                href="./profile.html"
+                class="nav-item active"
+                aria-current="page">
+
+                <i data-lucide="user-round"
+                    aria-hidden="true"></i>
+
+                <span>Profile</span>
+
+            </a>
+
+        </nav>
+
+    </div>
+
+
+    <!-- =========================================
+         PERSONAL INFORMATION DIALOG
+    ========================================== -->
+
+    <dialog
+        id="personalInfoDialog"
+        class="profile-dialog"
+        aria-labelledby="personalInfoTitle">
+
+        <div class="profile-dialog-header">
+
+            <h2 id="personalInfoTitle">
+                Personal information
+            </h2>
+
+            <button
+                type="button"
+                class="profile-dialog-close"
+                id="closePersonalInfoBtn"
+                aria-label="Close personal information">
+
+                <i data-lucide="x"
+                    aria-hidden="true"></i>
+
+            </button>
+
+        </div>
+
+        <form id="personalInfoForm" novalidate>
+
+            <div class="form-group">
+
+                <label for="fullName">
+                    Full name
+                </label>
+
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="80"
+                    required>
+
+                <p
+                    id="fullNameError"
+                    class="form-error"
+                    role="alert"
+                    hidden>
+                </p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="profileMobileInput">
+                    Mobile number
+                </label>
+
+                <input
+                    type="tel"
+                    id="profileMobileInput"
+                    name="mobileNumber"
+                    autocomplete="tel"
+                    readonly>
+
+                <p class="form-help">
+                    Your login mobile number cannot be changed here.
+                </p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="profileEmail">
+                    Email address (optional)
+                </label>
+
+                <input
+                    type="email"
+                    id="profileEmail"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    maxlength="254">
+
+                <p
+                    id="profileEmailError"
+                    class="form-error"
+                    role="alert"
+                    hidden>
+                </p>
+
+            </div>
+
+            <p class="profile-demo-notice">
+                Profile changes are for prototype testing only.
+                They are not synchronized with a server.
+            </p>
+
+            <button
+                type="submit"
+                class="pf-button pf-button-primary"
+                id="saveProfileBtn"
+                disabled>
+
+                Save changes
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- =========================================
+         PRIVACY POLICY DIALOG
+    ========================================== -->
+
+    <dialog
+        id="privacyPolicyDialog"
+        class="profile-dialog"
+        aria-labelledby="privacyPolicyTitle">
+
+        <div class="profile-dialog-header">
+
+            <h2 id="privacyPolicyTitle">
+                Privacy policy
+            </h2>
+
+            <button
+                type="button"
+                class="profile-dialog-close"
+                id="closePrivacyPolicyBtn"
+                aria-label="Close privacy policy">
+
+                <i data-lucide="x"
+                    aria-hidden="true"></i>
+
+            </button>
+
+        </div>
+
+        <div class="profile-dialog-content">
+
+            <p>
+                The official Parkfro Privacy Policy
+                will be available before the public launch.
+            </p>
+
+            <p>
+                This application is currently a prototype
+                intended for testing purposes.
+            </p>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =========================================
+         TERMS OF SERVICE DIALOG
+    ========================================== -->
+
+    <dialog
+        id="termsOfServiceDialog"
+        class="profile-dialog"
+        aria-labelledby="termsOfServiceTitle">
+
+        <div class="profile-dialog-header">
+
+            <h2 id="termsOfServiceTitle">
+                Terms of service
+            </h2>
+
+            <button
+                type="button"
+                class="profile-dialog-close"
+                id="closeTermsOfServiceBtn"
+                aria-label="Close terms of service">
+
+                <i data-lucide="x"
+                    aria-hidden="true"></i>
+
+            </button>
+
+        </div>
+
+        <div class="profile-dialog-content">
+
+            <p>
+                The official Parkfro Terms of Service
+                will be available before the public launch.
+            </p>
+
+            <p>
+                Parking information displayed in this
+                prototype is sample data and should not
+                be relied upon for actual parking availability.
+            </p>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =========================================
+         ABOUT PARKFRO DIALOG
+    ========================================== -->
+
+    <dialog
+        id="aboutParkfroDialog"
+        class="profile-dialog"
+        aria-labelledby="aboutParkfroTitle">
+
+        <div class="profile-dialog-header">
+
+            <h2 id="aboutParkfroTitle">
+                About Parkfro
+            </h2>
+
+            <button
+                type="button"
+                class="profile-dialog-close"
+                id="closeAboutParkfroBtn"
+                aria-label="Close about Parkfro">
+
+                <i data-lucide="x"
+                    aria-hidden="true"></i>
+
+            </button>
+
+        </div>
+
+        <div class="profile-about-content">
+
+            <img
+                src="assets/images/logo.jpg"
+                alt="Parkfro"
+                class="profile-about-logo">
+
+            <h3>Find parking. Drive smarter.</h3>
+
+            <p>
+                Parkfro helps drivers discover nearby
+                parking locations and get directions
+                with ease.
+            </p>
+
+            <p>
+                Find parking near your current location
+                or search for parking near your destination.
+            </p>
+
+            <p class="profile-demo-notice">
+                Real-time parking availability,
+                reservations and payments are not
+                currently supported.
+            </p>
+
+            <p class="profile-about-version">
+                Prototype &middot; Version 1.0.1
+            </p>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =========================================
+         LOGOUT CONFIRMATION DIALOG
+    ========================================== -->
+
+    <dialog
+        id="logoutDialog"
+        class="profile-dialog logout-dialog"
+        aria-labelledby="logoutDialogTitle">
+
+        <div class="logout-dialog-icon">
+
+            <i data-lucide="log-out"
+                aria-hidden="true"></i>
+
+        </div>
+
+        <h2 id="logoutDialogTitle">
+            Logout of Parkfro?
+        </h2>
+
+        <p>
+            You will need to verify your mobile
+            number again to access your account.
+        </p>
+
+        <div class="profile-dialog-actions">
+
+            <button
+                type="button"
+                class="pf-button pf-button-outline"
+                id="cancelLogoutBtn">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="pf-button profile-confirm-logout"
+                id="confirmLogoutBtn">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =========================================
+         PWA INSTALLATION DIALOG
+    ========================================== -->
+
+    <dialog
+        id="installDialog"
+        class="install-dialog">
+
+        <h2>Add to Home Screen</h2>
+
+        <p id="installInstructions"></p>
+
+        <button
+            type="button"
+            class="pf-button pf-button-primary"
+            id="closeInstallDialog">
+
+            Got it
+
+        </button>
+
+    </dialog>
+
+
+    <!-- =========================================
+         JAVASCRIPT LIBRARIES
+    ========================================== -->
+
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
+    </script>
+
+
+    <!-- =========================================
+         JAVASCRIPT LIBRARIES
+    ========================================== -->
+
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
+    </script>
+
+
+    <!-- =========================================
+         APPLICATION SCRIPTS
+    ========================================== -->
+
+    <script src="assets/js/app.js"></script>
+
+    <script src="assets/js/pwa.js"></script>
+
+    <script src="assets/js/profile.js"></script>
+
+    <script>
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+
+    </script>
+
+    </body>
+
+    </html>

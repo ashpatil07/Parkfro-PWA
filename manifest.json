@@ -1,0 +1,41 @@
+
+{
+    "id": "./",
+    "name": "Parkfro",
+    "short_name": "Parkfro",
+    "description": "Find nearby parking and get directions with ease.",
+    "lang": "en-IN",
+    "dir": "ltr",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "theme_color": "#FFFFFF",
+    "background_color": "#FFFFFF",
+    "prefer_related_applications": false,
+    "categories": [
+        "navigation",
+        "travel",
+        "utilities"
+    ],
+    "icons": [
+        {
+            "src": "./assets/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "./assets/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "./assets/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

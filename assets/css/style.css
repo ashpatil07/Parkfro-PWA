@@ -1,0 +1,2244 @@
+
+/* ==========================================
+   PARKFRO PWA - COMMON DESIGN SYSTEM
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --pf-primary: #000000;
+    --pf-background: #ffffff;
+    --pf-surface: #f5f5f5;
+    --pf-text: #111111;
+    --pf-muted: #737373;
+    --pf-border: #e5e5e5;
+    --pf-success: #15803d;
+    --pf-danger: #b91c1c;
+    --pf-radius: 16px;
+    --pf-font: 'Inter', sans-serif;
+}
+
+/* Reset */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--pf-surface);
+    color: var(--pf-text);
+    font-family: var(--pf-font);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Application wrapper */
+
+.app-wrapper {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    background: var(--pf-background);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Common header */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 24px;
+    padding-top: max(20px, env(safe-area-inset-top));
+    background: #ffffff;
+}
+
+.brand-logo {
+    display: block;
+    width: 136px;
+    max-width: 42%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Install button */
+
+.install-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: 1px solid #d4d4d4;
+    border-radius: 30px;
+    color: #111111;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.install-button svg {
+    flex-shrink: 0;
+}
+
+/* Typography */
+
+.page-title {
+    margin: 0 0 12px;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.page-description {
+    margin: 0;
+    color: var(--pf-muted);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Login layout */
+
+.login-content {
+    flex: 1;
+    padding: 72px 24px 40px;
+}
+
+.welcome-section {
+    margin-bottom: 36px;
+}
+
+/* Form elements */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mobile-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 16px;
+    border: 1px solid #d4d4d4;
+    border-radius: 12px;
+    background: #ffffff;
+    transition: border-color .2s ease;
+}
+
+.mobile-input:focus-within {
+    border-color: #000000;
+    box-shadow: 0 0 0 1px #000000;
+}
+
+.mobile-input.is-invalid {
+    border-color: var(--pf-danger);
+}
+
+.country-code {
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.input-divider {
+    width: 1px;
+    height: 26px;
+    background: #d4d4d4;
+    flex-shrink: 0;
+}
+
+.mobile-input input {
+    width: 100%;
+    min-width: 0;
+    height: 54px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--pf-text);
+    font-size: 16px;
+}
+
+.mobile-input input:focus-visible {
+    outline: none;
+}
+
+.mobile-input input::placeholder {
+    color: #888888;
+    font-size: 14px;
+}
+
+.form-help {
+    margin: 10px 0 0;
+    color: var(--pf-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.form-error {
+    margin: 8px 0 0;
+    color: var(--pf-danger);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Common buttons */
+
+.pf-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 20px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color .2s ease;
+}
+
+.pf-button-primary {
+    background: #000000;
+    color: #ffffff;
+}
+
+.pf-button-primary:hover:not(:disabled) {
+    background: #222222;
+}
+
+.pf-button-outline {
+    background: #ffffff;
+    color: #111111;
+    border-color: #d4d4d4;
+}
+
+.pf-button:disabled {
+    background: #d4d4d4;
+    color: #666666;
+    cursor: not-allowed;
+}
+
+/* Footer */
+
+.app-footer {
+    padding: 24px;
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+    text-align: center;
+}
+
+.app-footer p {
+    margin: 4px 0;
+    font-size: 12px;
+    color: var(--pf-muted);
+    line-height: 1.6;
+}
+
+.legal-link {
+    color: #111111;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+/* Installation dialog */
+
+.install-dialog {
+    width: calc(100% - 48px);
+    max-width: 400px;
+    padding: 24px;
+    border: none;
+    border-radius: 24px;
+    color: var(--pf-text);
+}
+
+.install-dialog::backdrop {
+    background: rgba(0, 0, 0, .45);
+}
+
+.install-dialog h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    letter-spacing: -.5px;
+}
+
+.install-dialog p {
+    margin: 0 0 24px;
+    font-size: 14px;
+    color: var(--pf-muted);
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+/* Responsive layout */
+
+@media (min-width: 481px) {
+    .app-wrapper {
+        box-shadow: 0 0 40px rgba(0, 0, 0, .05);
+    }
+}
+
+@media (max-width: 360px) {
+    .app-header {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .brand-logo {
+        width: 112px;
+    }
+
+    .install-button {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .login-content {
+        padding: 48px 20px 32px;
+    }
+
+    .page-title {
+        font-size: 27px;
+    }
+
+    .mobile-input {
+        gap: 8px;
+        padding: 0 12px;
+    }
+}
+
+/* ==========================================
+   PARKFRO PWA - OTP VERIFICATION
+========================================== */
+
+.otp-content {
+    flex: 1;
+    padding: 24px 24px 40px;
+}
+
+/* Back button */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 32px;
+    border: 1px solid var(--pf-border);
+    border-radius: 50%;
+    color: var(--pf-text);
+    background: #ffffff;
+}
+
+.back-button:hover {
+    background: var(--pf-surface);
+}
+
+/* Heading */
+
+.otp-heading {
+    margin-bottom: 36px;
+}
+
+.mobile-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.mobile-summary strong {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.edit-mobile {
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* OTP input fields */
+
+.otp-input-group {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.otp-input {
+    width: 100%;
+    min-width: 0;
+    height: 60px;
+    padding: 0;
+    border: 1px solid #d4d4d4;
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--pf-text);
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+    caret-color: #000000;
+    transition: border-color .2s ease,
+                background-color .2s ease;
+}
+
+.otp-input:focus {
+    outline: none;
+    border-color: #000000;
+    box-shadow: 0 0 0 1px #000000;
+}
+
+.otp-input.is-filled {
+    background: var(--pf-surface);
+    border-color: #a3a3a3;
+}
+
+.otp-input-group.is-invalid .otp-input {
+    border-color: var(--pf-danger);
+}
+
+/* Verify button */
+
+.verify-button {
+    margin-top: 32px;
+}
+
+/* Resend OTP */
+
+.resend-section {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.resend-section p {
+    margin: 0 0 8px;
+    color: var(--pf-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.resend-button {
+    padding: 10px 12px;
+    min-height: 44px;
+    border: none;
+    background: transparent;
+    color: var(--pf-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.resend-button:disabled {
+    color: #a3a3a3;
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+.resend-section .countdown-text {
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+.countdown-text strong {
+    color: var(--pf-text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Temporary development notice */
+
+.demo-notice {
+    margin-top: 36px;
+    padding: 16px;
+    border: 1px dashed #d4d4d4;
+    border-radius: 12px;
+    background: #fafafa;
+}
+
+.demo-notice strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.demo-notice p {
+    margin: 6px 0 0;
+    color: var(--pf-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 360px) {
+
+    .otp-content {
+        padding: 20px 16px 32px;
+    }
+
+    .otp-input-group {
+        gap: 6px;
+    }
+
+    .otp-input {
+        height: 52px;
+        font-size: 22px;
+        border-radius: 10px;
+    }
+
+    .back-button {
+        margin-bottom: 24px;
+    }
+
+    .otp-heading {
+        margin-bottom: 28px;
+    }
+
+}
+
+/* ==========================================
+   PARKFRO PWA - LOCATION PERMISSION
+========================================== */
+
+.location-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 24px 40px;
+}
+
+/* Location Heading */
+
+.location-heading {
+    margin-bottom: 36px;
+    text-align: center;
+}
+
+.location-heading .page-title {
+    margin-bottom: 14px;
+}
+
+.location-heading .page-description {
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+/* Location Icon */
+
+.location-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    background: var(--pf-surface);
+    color: var(--pf-primary);
+}
+
+/* Action Buttons */
+
+.location-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.location-actions .pf-button {
+    position: relative;
+    font-size: 14px;
+}
+
+.location-actions .pf-button svg {
+    flex-shrink: 0;
+}
+
+/* Loading Spinner */
+
+.location-spinner {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: location-spin .8s linear infinite;
+}
+
+@keyframes location-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#currentLocationBtn.is-loading {
+    background: #222222;
+    color: #ffffff;
+    opacity: .85;
+    cursor: wait;
+}
+
+/* Status Messages */
+
+.location-status {
+    margin-top: 24px;
+    padding: 16px;
+    border: 1px solid var(--pf-border);
+    border-radius: 12px;
+    background: var(--pf-surface);
+}
+
+.location-status strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.location-status p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.location-status.is-info {
+    background: #f5f5f5;
+    border-color: #e5e5e5;
+    color: #404040;
+}
+
+.location-status.is-success {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #15803d;
+}
+
+.location-status.is-error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+/* Permission Help */
+
+.permission-help {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--pf-border);
+    border-radius: 12px;
+    background: #fafafa;
+}
+
+.permission-help h2 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.permission-help p {
+    margin: 0;
+    color: var(--pf-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+/* Privacy Footer */
+
+.location-footer {
+    padding-top: 16px;
+}
+
+.privacy-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--pf-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.privacy-note svg {
+    flex-shrink: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 360px) {
+
+    .location-content {
+        padding: 32px 20px;
+    }
+
+    .location-icon {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 24px;
+    }
+
+    .location-heading {
+        margin-bottom: 28px;
+    }
+
+    .location-actions .pf-button {
+        font-size: 13px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .location-spinner {
+        animation: none;
+    }
+
+}
+
+/* ==========================================
+   PARKFRO PWA - HOME SCREEN
+========================================== */
+
+.home-wrapper {
+    position: relative;
+}
+
+.home-content {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 16px;
+}
+
+/* Search */
+
+.home-search {
+    padding: 0 20px 16px;
+}
+
+.search-trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--pf-surface);
+    color: var(--pf-muted);
+    font-size: 14px;
+}
+
+.search-trigger svg {
+    width: 20px;
+    height: 20px;
+    color: var(--pf-text);
+    flex-shrink: 0;
+}
+
+/* Map */
+
+.map-section {
+    position: relative;
+    height: clamp(220px, 34dvh, 320px);
+    background: #e9ede7;
+    isolation: isolate;
+}
+
+#parkingMap {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.map-count {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    max-width: calc(100% - 80px);
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.parking-count-icon {
+    color: var(--pf-success);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.recenter-button {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #111111;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+}
+
+.recenter-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+.recenter-button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.map-status {
+    position: absolute;
+    bottom: 25px;
+    left: 14px;
+    right: 14px;
+    z-index: 500;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Custom Map Markers */
+
+.parking-marker {
+    background: transparent;
+    border: none;
+}
+
+.parking-marker-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 36px;
+    border: 2px solid #ffffff;
+    border-radius: 10px 10px 10px 2px;
+    background: #000000;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+}
+
+.user-location-marker {
+    background: transparent;
+    border: none;
+}
+
+.user-location-dot {
+    width: 18px;
+    height: 18px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: #2563eb;
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, .18);
+}
+
+/* Nearby Parking */
+
+.nearby-section {
+    padding: 22px 20px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.section-header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+.view-all-link {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+.parking-list-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    color: var(--pf-muted);
+    font-size: 11px;
+}
+
+.sort-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--pf-success);
+    font-weight: 500;
+}
+
+.sort-label svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Prototype Notice */
+
+.prototype-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fafafa;
+    color: var(--pf-muted);
+    font-size: 11px;
+}
+
+.prototype-notice svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* Parking Cards */
+
+.parking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.parking-card {
+    padding: 16px;
+    border: 1px solid var(--pf-border);
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.parking-card-header {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.parking-name {
+    color: var(--pf-text);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+}
+
+.nearest-badge {
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.parking-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.parking-distance {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.parking-distance svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.distance-value {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -.6px;
+}
+
+.distance-caption {
+    display: block;
+    margin-top: 4px;
+    color: var(--pf-muted);
+    font-size: 10px;
+}
+
+.directions-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 24px;
+    background: #000000;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.directions-button svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* Empty State */
+
+.empty-state {
+    padding: 32px 12px;
+    text-align: center;
+}
+
+.empty-state > svg {
+    width: 36px;
+    height: 36px;
+    color: var(--pf-muted);
+}
+
+.empty-state h2 {
+    font-size: 18px;
+}
+
+.empty-state p {
+    margin-bottom: 24px;
+    color: var(--pf-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Bottom Navigation */
+
+.bottom-navigation {
+    position: sticky;
+    bottom: 0;
+    z-index: 900;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 10px 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--pf-border);
+    background: #ffffff;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    color: #737373;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.nav-item svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.8;
+}
+
+.nav-item.active {
+    color: #000000;
+    font-weight: 700;
+}
+
+.nav-item.active svg {
+    stroke-width: 2.5;
+}
+
+/* Directions Dialog */
+
+.directions-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.map-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 14px;
+    border: 1px solid var(--pf-border);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.map-option span {
+    flex: 1;
+}
+
+.map-option svg {
+    width: 20px;
+    height: 20px;
+}
+
+.map-option svg:last-child {
+    width: 16px;
+    height: 16px;
+}
+
+/* Leaflet Popup */
+
+.leaflet-popup-content {
+    font-family: var(--pf-font);
+}
+
+.leaflet-popup-content a {
+    color: #111111;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 360px) {
+
+    .home-search {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .nearby-section {
+        padding: 20px 16px;
+    }
+
+    .parking-card {
+        padding: 12px;
+    }
+
+    .parking-name {
+        font-size: 17px;
+    }
+
+    .distance-value {
+        font-size: 20px;
+    }
+
+    .directions-button {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+}
+
+/* ==========================================
+   PARKFRO PWA - FIND PARKING SCREEN
+========================================== */
+
+.find-wrapper {
+    position: relative;
+}
+
+.find-content {
+    flex: 1;
+    min-width: 0;
+    padding: 24px 20px 32px;
+}
+
+/* Page Heading */
+
+.find-heading {
+    margin-bottom: 24px;
+}
+
+.find-heading .page-title {
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+.find-heading .page-description {
+    font-size: 14px;
+}
+
+/* Search Field */
+
+.find-search {
+    margin-bottom: 24px;
+}
+
+.find-search-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--pf-surface);
+    transition: border-color .2s ease;
+}
+
+.find-search-input:focus-within {
+    border-color: #000000;
+    background: #ffffff;
+}
+
+.find-search-input > svg {
+    width: 20px;
+    height: 20px;
+    color: var(--pf-text);
+    flex-shrink: 0;
+}
+
+.find-search-input input {
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--pf-text);
+    font-size: 16px;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.find-search-input input:focus-visible {
+    outline: none;
+}
+
+.find-search-input input::placeholder {
+    color: #888888;
+    font-size: 12px;
+}
+
+.find-search-input input::-webkit-search-cancel-button {
+    display: none;
+    -webkit-appearance: none;
+}
+
+/* Clear Search */
+
+.clear-search-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin-right: -8px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--pf-muted);
+    flex-shrink: 0;
+}
+
+.clear-search-button:hover {
+    background: #e5e5e5;
+}
+
+.clear-search-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Manual Location Notice */
+
+.manual-location-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 14px;
+    border: 1px solid var(--pf-border);
+    border-radius: 12px;
+    background: #fafafa;
+}
+
+.manual-location-notice > svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.manual-location-notice strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.manual-location-notice p {
+    margin: 6px 0 8px;
+    color: var(--pf-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.manual-location-notice a {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Results */
+
+.find-results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.find-results-header h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.find-results-header .sort-label {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.find-results-header .sort-label.is-alphabetical {
+    color: var(--pf-muted);
+}
+
+/* Parking Cards */
+
+.find-results .parking-list {
+    gap: 12px;
+}
+
+.find-results .parking-card {
+    transition: border-color .2s ease;
+}
+
+.find-results .parking-card:hover {
+    border-color: #a3a3a3;
+}
+
+.find-results .parking-name {
+    font-size: 19px;
+}
+
+.find-results .distance-value {
+    font-size: 23px;
+}
+
+/* No Location State */
+
+.distance-unavailable {
+    color: var(--pf-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Empty Search State */
+
+.find-empty-state {
+    padding: 40px 12px;
+}
+
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--pf-surface);
+    color: var(--pf-muted);
+}
+
+.empty-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.find-empty-state h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    letter-spacing: -.4px;
+}
+
+.find-empty-state p {
+    max-width: 280px;
+    margin: 0 auto 24px;
+}
+
+.find-empty-state .pf-button {
+    max-width: 220px;
+    min-height: 48px;
+    margin: 0 auto;
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 360px) {
+
+    .find-content {
+        padding: 20px 16px 28px;
+    }
+
+    .find-heading .page-title {
+        font-size: 27px;
+    }
+
+    .find-search-input {
+        gap: 8px;
+        padding: 0 10px;
+    }
+
+    .find-search-input input::placeholder {
+        font-size: 11px;
+    }
+
+    .find-results .parking-name {
+        font-size: 17px;
+    }
+
+    .find-results .distance-value {
+        font-size: 20px;
+    }
+
+}
+
+/* ==========================================
+   PARKFRO PWA - PARKING DETAILS
+========================================== */
+
+.details-wrapper {
+    position: relative;
+}
+
+.details-content {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 20px 28px;
+}
+
+/* Page Header */
+
+.details-page-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.details-page-header h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.details-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--pf-border);
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--pf-text);
+    flex-shrink: 0;
+}
+
+.details-back-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Parking Overview */
+
+.parking-overview {
+    margin-bottom: 22px;
+}
+
+.parking-type-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--pf-surface);
+    color: var(--pf-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.parking-type-label svg {
+    width: 16px;
+    height: 16px;
+}
+
+.details-parking-name {
+    margin: 0 0 12px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.8px;
+    overflow-wrap: anywhere;
+}
+
+.parking-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--pf-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.parking-address svg {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+/* Distance and Status */
+
+.details-distance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.details-distance {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.8px;
+}
+
+.details-distance-caption {
+    display: block;
+    margin-top: 4px;
+    color: var(--pf-muted);
+    font-size: 11px;
+}
+
+.parking-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-open {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-closed {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-unknown {
+    background: #f5f5f5;
+    color: #737373;
+}
+
+/* Closed Warning */
+
+.closed-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 14px;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.closed-notice svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.closed-notice strong {
+    font-size: 13px;
+}
+
+.closed-notice p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Map Preview */
+
+.details-map-section {
+    position: relative;
+    height: 220px;
+    margin-bottom: 26px;
+    border: 1px solid var(--pf-border);
+    border-radius: 16px;
+    background: #e9ede7;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#detailsMap {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Information Sections */
+
+.details-section {
+    margin-bottom: 26px;
+}
+
+.details-section h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.3px;
+}
+
+.information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.information-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: 120px;
+    padding: 16px;
+    border: 1px solid var(--pf-border);
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.information-card svg {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 4px;
+}
+
+.information-card span {
+    color: var(--pf-muted);
+    font-size: 12px;
+}
+
+.information-card strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Facilities and Vehicles */
+
+.facility-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.facility-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 90px;
+    padding: 12px 8px;
+    border: 1px solid var(--pf-border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.facility-item svg {
+    width: 25px;
+    height: 25px;
+}
+
+.facility-item span {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.details-muted {
+    margin: 0;
+    color: var(--pf-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Disclaimer */
+
+.details-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--pf-surface);
+    color: var(--pf-muted);
+}
+
+.details-disclaimer svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.details-disclaimer p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Sticky Directions CTA */
+
+.details-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 900;
+    padding: 16px 20px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--pf-border);
+    background: #ffffff;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, .04);
+}
+
+.details-footer .pf-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 360px) {
+
+    .details-content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .details-parking-name {
+        font-size: 24px;
+    }
+
+    .information-card {
+        padding: 12px;
+    }
+
+    .details-distance {
+        font-size: 24px;
+    }
+
+    .details-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+}
+
+/* ==========================================
+   PARKFRO PWA - CENTRALIZED NAVIGATION
+========================================== */
+
+.pf-navigation-dialog {
+    width: calc(100% - 40px);
+    max-width: 400px;
+    max-height: calc(100dvh - 40px);
+    padding: 24px;
+    border: none;
+    border-radius: 24px;
+    background: #ffffff;
+    color: var(--pf-text);
+    overflow-y: auto;
+    font-family: var(--pf-font);
+}
+
+.pf-navigation-dialog::backdrop {
+    background: rgba(0, 0, 0, .5);
+}
+
+/* Header */
+
+.pf-navigation-header {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.pf-navigation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--pf-surface);
+}
+
+.pf-navigation-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.pf-navigation-header h2 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+.pf-navigation-header p {
+    margin: 0;
+    color: var(--pf-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Destination */
+
+.pf-navigation-destination {
+    margin-bottom: 20px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--pf-surface);
+}
+
+.pf-navigation-destination strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.pf-navigation-destination p {
+    margin: 6px 0 0;
+    color: var(--pf-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Demo Warning */
+
+.pf-navigation-warning {
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Map Options */
+
+.pf-navigation-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.pf-navigation-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 68px;
+    padding: 12px;
+    border: 1px solid var(--pf-border);
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--pf-text);
+    text-decoration: none;
+}
+
+.pf-navigation-option:hover {
+    border-color: #a3a3a3;
+    background: #fafafa;
+}
+
+.pf-navigation-option-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--pf-surface);
+    flex-shrink: 0;
+}
+
+.pf-navigation-option-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.pf-navigation-option-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.pf-navigation-option-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pf-navigation-option-text span {
+    display: block;
+    margin-top: 5px;
+    color: var(--pf-muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.pf-navigation-option > svg {
+    width: 17px;
+    height: 17px;
+    color: var(--pf-muted);
+    flex-shrink: 0;
+}
+
+/* Copy Coordinates */
+
+.pf-copy-coordinates {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 10px;
+    padding: 12px;
+    border: 1px solid var(--pf-border);
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--pf-text);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.pf-copy-coordinates svg {
+    width: 17px;
+    height: 17px;
+}
+
+.pf-navigation-message {
+    margin: 0 0 16px;
+    color: var(--pf-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+.pf-navigation-message.is-success {
+    color: var(--pf-success);
+}
+
+.pf-navigation-message.is-error {
+    color: var(--pf-danger);
+}
+
+/* Cancel Button */
+
+.pf-navigation-cancel {
+    min-height: 48px;
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 360px) {
+
+    .pf-navigation-dialog {
+        width: calc(100% - 24px);
+        padding: 20px;
+    }
+
+    .pf-navigation-header h2 {
+        font-size: 21px;
+    }
+
+    .pf-navigation-option {
+        gap: 10px;
+    }
+
+}
+
+
+/* ==========================================
+   PARKFRO PWA - PROFILE SCREEN
+========================================== */
+.profile-wrapper { position: relative; }
+.profile-content { flex: 1; min-width: 0; padding: 24px 20px 28px; }
+.profile-heading { margin-bottom: 24px; }
+.profile-heading .page-title { margin-bottom: 8px; }
+.profile-heading .page-description { font-size: 14px; }
+.profile-user-card { display: flex; align-items: center; gap: 12px; padding: 16px; margin-bottom: 28px; border: 1px solid var(--pf-border); border-radius: var(--pf-radius); background: #fff; }
+.profile-avatar { display: grid; place-items: center; width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; background: var(--pf-surface); }
+.profile-avatar svg { width: 30px; height: 30px; }
+.profile-user-info { flex: 1; min-width: 0; }
+.profile-user-name { margin: 0 0 6px; font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+.profile-mobile { margin: 0; color: var(--pf-muted); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.profile-verification { display: flex; align-items: center; gap: 5px; margin-top: 6px; color: var(--pf-muted); font-size: 11px; line-height: 1.5; }
+.profile-verification svg { width: 15px; height: 15px; flex-shrink: 0; }
+.profile-edit-button, .profile-dialog-close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; flex-shrink: 0; border: 1px solid var(--pf-border); border-radius: 50%; background: #fff; color: var(--pf-text); }
+.profile-edit-button svg, .profile-dialog-close svg { width: 19px; height: 19px; }
+.profile-section { margin-bottom: 24px; }
+.profile-section-title { margin: 0 0 10px; color: var(--pf-muted); font-size: 11px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; }
+.profile-menu { border: 1px solid var(--pf-border); border-radius: var(--pf-radius); background: #fff; }
+.profile-menu-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 14px; border: 0; background: transparent; color: var(--pf-text); text-align: left; border-radius: 0; }
+.profile-menu-item:first-child { border-top-left-radius: 15px; border-top-right-radius: 15px; }
+.profile-menu-item:last-child { border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; }
+.profile-menu-item + .profile-menu-item { border-top: 1px solid var(--pf-border); }
+.profile-menu-icon { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: var(--pf-surface); }
+.profile-menu-icon svg { width: 21px; height: 21px; }
+.profile-menu-content { flex: 1; min-width: 0; }
+.profile-menu-label { display: block; font-size: 14px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.profile-menu-description { display: block; margin-top: 4px; color: var(--pf-muted); font-size: 12px; line-height: 1.5; }
+.profile-menu-arrow { width: 17px; height: 17px; flex-shrink: 0; color: var(--pf-muted); }
+.profile-logout-button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; padding: 12px; border: 1px solid #fecaca; border-radius: 14px; background: #fff; color: var(--pf-danger); font-size: 14px; font-weight: 600; }
+.profile-logout-button svg { width: 20px; height: 20px; }
+.profile-edit-button:disabled, .profile-menu-item:disabled, .profile-logout-button:disabled { cursor: not-allowed; opacity: .65; }
+@media (hover: hover) {
+    .profile-menu-item:hover:not(:disabled), .profile-edit-button:hover:not(:disabled), .profile-dialog-close:hover { background: var(--pf-surface); }
+    .profile-logout-button:hover:not(:disabled) { background: #fef2f2; }
+}
+.profile-footer { padding: 0 0 12px; text-align: center; }
+.profile-app-version, .profile-app-tagline { margin: 5px 0; color: var(--pf-muted); font-size: 11px; line-height: 1.6; }
+.profile-status { margin-top: 12px; padding: 12px; border: 1px solid var(--pf-border); border-radius: 12px; background: var(--pf-surface); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.profile-status.is-success { color: var(--pf-success); }
+.profile-status.is-error { color: var(--pf-danger); }
+/* Profile HTML uses bottom-nav rather than bottom-navigation. */
+.profile-wrapper .bottom-nav { position: sticky; bottom: 0; z-index: 900; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--pf-border); background: #fff; }
+/* Profile dialogs */
+.profile-dialog { width: calc(100% - 40px); max-width: 400px; max-height: calc(100vh - 40px); max-height: calc(100dvh - max(20px, env(safe-area-inset-top)) - max(20px, env(safe-area-inset-bottom))); margin: auto; padding: 24px; border: 0; border-radius: 24px; background: #fff; color: var(--pf-text); overflow-y: auto; overscroll-behavior: contain; }
+.profile-dialog::backdrop { background: rgba(0,0,0,.5); }
+.profile-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.profile-dialog h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.5px; line-height: 1.3; }
+.profile-dialog .form-group { margin-bottom: 18px; }
+.profile-dialog .form-group label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.profile-dialog .form-group input { display: block; width: 100%; min-width: 0; min-height: 52px; padding: 12px 14px; border: 1px solid #d4d4d4; border-radius: 12px; background: #fff; color: var(--pf-text); font-size: 16px; }
+.profile-dialog .form-group input[readonly] { background: var(--pf-surface); color: var(--pf-muted); }
+.profile-dialog .form-group input[aria-invalid="true"], .profile-dialog .form-group input.is-invalid { border-color: var(--pf-danger); }
+.profile-dialog .form-group input::placeholder { color: var(--pf-muted); }
+.profile-dialog-content p, .profile-about-content p, .logout-dialog > p { margin: 0 0 16px; color: var(--pf-muted); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.profile-dialog-content p:last-child { margin-bottom: 0; }
+.profile-dialog .profile-demo-notice { margin: 0 0 20px; padding: 12px; border: 1px dashed #d4d4d4; border-radius: 10px; background: #fafafa; color: var(--pf-muted); font-size: 12px; line-height: 1.6; }
+.profile-about-content { text-align: center; }
+.profile-about-logo { display: block; width: 150px; max-width: 75%; height: auto; margin: 8px auto 20px; }
+.profile-about-content h3 { margin: 0 0 14px; font-size: 17px; line-height: 1.4; }
+.profile-about-content .profile-about-version { margin: 0; font-size: 12px; }
+.logout-dialog { text-align: center; }
+.logout-dialog-icon { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 50%; background: #fef2f2; color: var(--pf-danger); }
+.logout-dialog-icon svg { width: 27px; height: 27px; }
+.logout-dialog h2 { margin-bottom: 12px; }
+.profile-dialog-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.profile-dialog-actions .pf-button { min-height: 48px; padding: 12px 8px; font-size: 14px; }
+.profile-confirm-logout { background: var(--pf-danger); color: #fff; }
+.profile-confirm-logout:hover:not(:disabled) { background: #991b1b; }
+@media (max-width: 360px) {
+    .profile-content { padding: 20px 16px 24px; }
+    .profile-user-card { padding: 12px; gap: 8px; }
+    .profile-avatar { width: 52px; height: 52px; }
+    .profile-avatar svg { width: 26px; height: 26px; }
+    .profile-user-name { font-size: 15px; }
+    .profile-menu-item { padding: 12px; gap: 10px; }
+    .profile-dialog { width: calc(100% - 24px); padding: 18px; }
+    .profile-dialog h2 { font-size: 20px; }
+}
+/* ==========================================
+   PARKFRO - PARKING CARD REFINEMENT
+========================================== */
+
+.parking-card {
+    position: relative;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Clean parking title */
+
+.parking-card .parking-name {
+    color: #111111;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Extend existing title link across the card */
+
+.parking-card a.parking-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
+
+/* Keep directions independently clickable */
+
+.parking-card .directions-button {
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+}
+
+/* Touch feedback */
+
+.parking-card:active {
+    background-color: #f5f5f5;
+    border-color: #a3a3a3;
+}
+
+/* Keyboard accessibility */
+
+.parking-card:focus-within {
+    outline: 2px solid #737373;
+    outline-offset: 2px;
+}
+
+/* Desktop hover feedback */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .parking-card:hover {
+        border-color: #a3a3a3;
+    }
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .parking-card {
+        transition: none;
+    }
+
+}

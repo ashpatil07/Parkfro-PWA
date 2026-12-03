@@ -1,0 +1,39 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor configurations
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Dependencies
+node_modules/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Backups and archives
+*.bak
+*.backup
+*.zip
+*.tar.gz
+backups/
+
+# Internal handover documents
+/docs/
+
+# Unused login placeholder
+/login.html
